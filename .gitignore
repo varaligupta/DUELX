@@ -1,0 +1,6 @@
+target/
+installer/
+dist/
+*.class
+*.log
+.idea/
