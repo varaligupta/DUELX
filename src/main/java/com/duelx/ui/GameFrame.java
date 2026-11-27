@@ -7,6 +7,7 @@ import com.duelx.network.GameServer;
 
 import javax.swing.*;
 import java.awt.*;
+import java.net.URL;
 
 public class GameFrame extends JFrame {
 
@@ -16,7 +17,6 @@ public class GameFrame extends JFrame {
     private GameServer server;
 
     public GameFrame() {
-
         this(null, 0, null);
     }
 
@@ -29,7 +29,16 @@ public class GameFrame extends JFrame {
         this.client = client;
         this.server = server;
 
-        setTitle("DUELX - Pong Arena");
+        setTitle("DUELX - Multiplayer Pong Arena");
+
+        // Application window icon
+        URL iconURL = getClass().getResource("/images/duelx-icon.png");
+
+        if (iconURL != null) {
+            setIconImage(new ImageIcon(iconURL).getImage());
+        } else {
+            System.out.println("DUELX application icon not found!");
+        }
 
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 

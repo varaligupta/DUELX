@@ -30,16 +30,18 @@ public class GamePanel extends JPanel {
 
     private Timer gameTimer;
 
+    // Elapsed game time
+    private long gameStartTime;
+    private long elapsedSeconds = 0;
+
     private final Color BACKGROUND = new Color(12, 15, 30);
     private final Color CYAN = new Color(0, 220, 255);
     private final Color PINK = new Color(255, 70, 160);
 
-    // Local game constructor
     public GamePanel() {
         this(0, null);
     }
 
-    // Multiplayer constructor
     public GamePanel(int playerId, GameClient client) {
 
         this.playerId = playerId;
@@ -57,7 +59,13 @@ public class GamePanel extends JPanel {
 
         setupKeyBindings();
 
+        // Start elapsed timer
+        gameStartTime = System.currentTimeMillis();
+
         gameTimer = new Timer(16, e -> {
+
+            elapsedSeconds =
+                    (System.currentTimeMillis() - gameStartTime) / 1000;
 
             if (!networkMode) {
                 updateLocalGame();
@@ -157,7 +165,6 @@ public class GamePanel extends JPanel {
         });
     }
 
-    // Local game logic
     private void updateLocalGame() {
 
         if (p1Up) player1.moveUp();
@@ -205,7 +212,6 @@ public class GamePanel extends JPanel {
         );
     }
 
-    // Receive game state from server
     public void handleNetworkMessage(String message) {
 
         if (!message.startsWith("STATE ")) {
@@ -311,6 +317,23 @@ public class GamePanel extends JPanel {
 
         g2.setColor(PINK);
         g2.drawString(String.valueOf(score2), 485, 65);
+
+        // Elapsed timer
+        long minutes = elapsedSeconds / 60;
+        long seconds = elapsedSeconds % 60;
+
+        String timeText = String.format(
+                "%02d:%02d", minutes, seconds
+        );
+
+        g2.setFont(new Font("Arial", Font.BOLD, 25));
+        g2.setColor(Color.WHITE);
+
+        FontMetrics fm = g2.getFontMetrics();
+
+        int timerX = (WIDTH - fm.stringWidth(timeText)) / 2;
+
+        g2.drawString(timeText, timerX, 110);
 
         // Player labels
         g2.setFont(new Font("Arial", Font.BOLD, 14));

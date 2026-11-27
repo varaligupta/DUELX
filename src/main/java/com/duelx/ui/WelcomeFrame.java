@@ -5,6 +5,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.io.IOException;
+import java.net.URL;
 
 import com.duelx.network.GameServer;
 import com.duelx.network.GameClient;
@@ -29,29 +30,57 @@ public class WelcomeFrame extends JFrame {
     public WelcomeFrame() {
 
         setTitle("DUELX - Multiplayer Pong Arena");
+
+        // Application window icon
+        URL iconURL = getClass().getResource("/images/duelx-icon.png");
+
+        if (iconURL != null) {
+            setIconImage(new ImageIcon(iconURL).getImage());
+        } else {
+            System.out.println("DUELX application icon not found!");
+        }
+
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(900, 600);
         setLocationRelativeTo(null);
         setResizable(false);
 
         JPanel mainPanel = new JPanel();
-
         mainPanel.setBackground(BACKGROUND);
-
-        mainPanel.setLayout(
-                new BoxLayout(mainPanel, BoxLayout.Y_AXIS)
-        );
+        mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
 
         mainPanel.setBorder(
-                BorderFactory.createEmptyBorder(
-                        55, 100, 35, 100
-                )
+                BorderFactory.createEmptyBorder(40, 100, 30, 100)
         );
 
-        JLabel logo = new JLabel("DUELX");
-        logo.setFont(new Font("Arial", Font.BOLD, 64));
-        logo.setForeground(ACCENT);
-        logo.setAlignmentX(Component.CENTER_ALIGNMENT);
+        // Main DUELX graphical logo
+        URL logoURL = getClass().getResource("/images/duelx-logo.png");
+
+        if (logoURL != null) {
+
+            ImageIcon originalLogo = new ImageIcon(logoURL);
+
+            Image scaledLogo = originalLogo.getImage().getScaledInstance(
+                    520, 169, Image.SCALE_SMOOTH
+            );
+
+            JLabel logo = new JLabel(new ImageIcon(scaledLogo));
+            logo.setAlignmentX(Component.CENTER_ALIGNMENT);
+            logo.setHorizontalAlignment(SwingConstants.CENTER);
+
+            mainPanel.add(logo);
+
+        } else {
+
+            System.out.println("DUELX logo not found!");
+
+            JLabel logo = new JLabel("DUELX");
+            logo.setFont(new Font("Arial", Font.BOLD, 64));
+            logo.setForeground(ACCENT);
+            logo.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+            mainPanel.add(logo);
+        }
 
         JLabel subtitle = new JLabel("MULTIPLAYER PONG ARENA");
         subtitle.setFont(new Font("Arial", Font.BOLD, 16));
@@ -66,19 +95,15 @@ public class WelcomeFrame extends JFrame {
         tagline.setForeground(Color.LIGHT_GRAY);
         tagline.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        mainPanel.add(logo);
         mainPanel.add(Box.createVerticalStrut(5));
         mainPanel.add(subtitle);
         mainPanel.add(Box.createVerticalStrut(12));
         mainPanel.add(tagline);
-        mainPanel.add(Box.createVerticalStrut(40));
+        mainPanel.add(Box.createVerticalStrut(30));
 
         JButton playButton = createButton("PLAY MULTIPLAYER");
-
         hostButton = createButton("HOST GAME");
         joinButton = createButton("JOIN GAME");
-
-        JButton settingsButton = createButton("SETTINGS");
         JButton exitButton = createButton("EXIT");
 
         mainPanel.add(playButton);
@@ -86,8 +111,6 @@ public class WelcomeFrame extends JFrame {
         mainPanel.add(hostButton);
         mainPanel.add(Box.createVerticalStrut(12));
         mainPanel.add(joinButton);
-        mainPanel.add(Box.createVerticalStrut(12));
-        mainPanel.add(settingsButton);
         mainPanel.add(Box.createVerticalStrut(12));
         mainPanel.add(exitButton);
 
@@ -110,10 +133,6 @@ public class WelcomeFrame extends JFrame {
         hostButton.addActionListener(e -> hostGame());
 
         joinButton.addActionListener(e -> joinGame());
-
-        settingsButton.addActionListener(e ->
-                showMessage("Settings will be available soon!")
-        );
 
         exitButton.addActionListener(e -> {
             cleanup();
@@ -306,7 +325,6 @@ public class WelcomeFrame extends JFrame {
         );
 
         game.setVisible(true);
-
         dispose();
     }
 
